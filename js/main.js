@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { PointerLockControls } from 'three/addons/controls/PointerLockControls.js';
-import * as F from './furniture.js';
+import * as F from './furniture.js?v=2'; // sürüm: önbelleği kırmak için her güncellemede artır
 
 const $ = (s) => document.querySelector(s);
 const DEG = Math.PI / 180;
