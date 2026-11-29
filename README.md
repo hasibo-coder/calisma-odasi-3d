@@ -3,7 +3,7 @@
 İki Mersinli mühendis kardeşin dar çalışma odasının oynanabilir 3D modeli.
 Eşyaları sürükleyip döndürün; sağdaki **verimlilik puanı** her harekette yeniden hesaplanır. Hedef: **100/100**.
 
-▶️ **Oyna:** https://hasibo-coder.github.io/-al-ma-odas-/ (GitHub Pages açıldıktan sonra)
+▶️ **Oyna:** https://hasibo-coder.github.io/calisma-odasi-3d/ (GitHub Pages açıldıktan sonra)
 
 ## Nasıl oynanır
 | İşlem | Kontrol |
