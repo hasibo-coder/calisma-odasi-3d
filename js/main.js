@@ -16,12 +16,12 @@ const state = { W: 3.0, L: 5.0, H: 2.7, names: ['Kardeş 1', 'Kardeş 2'], night
 const CATALOG = [
   { id: 'deskA', name: () => `${state.names[0]} · çalışma masası`, kind: 'desk', role: 'work', w: 1.2, d: 0.6, h: 0.76, build: () => F.desk({ setup: 'work', owner: state.names[0], accent: '#1e88e5' }) },
   { id: 'deskB', name: () => `${state.names[1]} · çalışma masası`, kind: 'desk', role: 'work', w: 1.2, d: 0.6, h: 0.76, build: () => F.desk({ setup: 'work', owner: state.names[1], accent: '#ff7a3d' }) },
-  { id: 'deskC', name: () => 'Lab / prototip tezgâhı', kind: 'desk', role: 'lab', w: 1.2, d: 0.6, h: 0.76, build: () => F.desk({ setup: 'lab' }) },
-  { id: 'deskD', name: () => 'Çay ocağı & mola masası', kind: 'desk', role: 'cay', w: 1.2, d: 0.6, h: 0.76, build: () => F.desk({ setup: 'cay' }) },
+  // Odada 2 kişi, 2 sandalye var. Boşta kalan iki masa sandalyesiz kullanılır:
+  // sandalyeyi çevirip ortak tezgâha geçilir; çay/yazıcı istasyonu ayakta kullanılır.
+  { id: 'deskC', name: () => 'Ortak lab / proje tezgâhı', kind: 'desk', role: 'lab', w: 1.2, d: 0.6, h: 0.76, build: () => F.desk({ setup: 'lab' }) },
+  { id: 'deskD', name: () => 'Çay, yazıcı & evrak istasyonu', kind: 'desk', role: 'cay', w: 1.2, d: 0.6, h: 0.76, build: () => F.desk({ setup: 'cay' }) },
   { id: 'chairA', name: () => `${state.names[0]} · sandalye`, kind: 'chair', w: 0.55, d: 0.55, h: 1.05, build: () => F.chair(0x3f5f8a) },
   { id: 'chairB', name: () => `${state.names[1]} · sandalye`, kind: 'chair', w: 0.55, d: 0.55, h: 1.05, build: () => F.chair(0x8a5a3f) },
-  { id: 'chairC', name: () => 'Lab sandalyesi', kind: 'chair', w: 0.55, d: 0.55, h: 1.05, build: () => F.chair(0x5f6670) },
-  { id: 'chairD', name: () => 'Misafir sandalyesi', kind: 'chair', w: 0.55, d: 0.55, h: 1.05, build: () => F.chair(0x4a5059) },
   { id: 'wardrobe', name: () => '3 kapaklı dolap', kind: 'wardrobe', w: 1.8, d: 0.55, h: 2.0, build: () => F.wardrobe() },
   { id: 'rug1', name: () => 'Büyük halı', kind: 'rug', solid: false, w: 1.6, d: 2.3, h: 0.01, build: () => F.rug(1.6, 2.3, 0) },
   { id: 'rug2', name: () => 'Küçük halı', kind: 'rug', solid: false, w: 0.8, d: 1.2, h: 0.01, build: () => F.rug(0.8, 1.2, 1) },
@@ -36,8 +36,8 @@ const LAYOUTS = {
   recommended: (W, L) => ({
     deskA: [W - 0.3, 0.95, -90], chairA: [W - 0.85, 0.95, -90],
     deskB: [W - 0.3, 2.2, -90], chairB: [W - 0.85, 2.2, -90],
-    deskC: [0.3, 0.95, 90], chairC: [0.85, 0.95, 90],
-    deskD: [0.3, 2.65, 90], chairD: [0.85, 2.65, 90],
+    deskC: [0.3, 0.95, 90],
+    deskD: [0.3, 2.65, 90],
     plant: [0.25, 1.8, 0],
     pouf: [1.3, 3.5, 0],
     trash: [0.2, 3.55, 0],
@@ -48,9 +48,10 @@ const LAYOUTS = {
   // fotoğraflardan yaklaşık olarak çıkarılan mevcut durum
   photo: (W, L) => ({
     deskA: [1.55, 1.55, 0], chairA: [1.55, 2.1, 0],
-    deskB: [0.75, 3.25, 15], chairB: [0.3, 2.65, 80],
-    deskC: [W - 0.3, 1.0, -90], chairC: [W - 0.75, 2.45, -60],
-    deskD: [W - 0.6, 3.45, -100], chairD: [1.5, 0.55, 180],
+    deskB: [0.75, 3.25, 15], chairB: [0.9, 3.8, 15],
+    // şu an boş duran iki masa: üstleri kıyafet ve çanta dolu
+    deskC: [W - 0.3, 1.0, -90],
+    deskD: [W - 0.6, 3.45, -100],
     wardrobe: [0.9, L - 0.275, 180],
     rug1: [1.5, 1.4, 0], rug2: [1.6, 3.0, 90],
     trash: [W - 0.25, 2.0, 0],

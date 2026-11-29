@@ -33,7 +33,10 @@ Kuralı bozan eşya kırmızı yanar.
 
 ## Önerilen düzen
 - İki çalışma masası sağ duvarda yan yana; pencere solda kalır, ekrana parlama olmaz.
-- Lab/prototip tezgâhı ve çay ocağı karşı duvarda; sandalyeyi çevirince arkanızda.
+- Odada 2 kişi ve 2 sandalye var; sandalyeler çalışma masalarında.
+- Şu an boş duran iki masa karşı duvara geçer, sandalye gerektirmez:
+  - **Ortak lab/proje tezgâhı:** sandalyeyi çevirip ~1 m kayınca ulaşılır.
+  - **Çay, yazıcı & evrak istasyonu:** ayakta kullanılır.
 - Dolap önü ve giriş ağzı boş; çantalar girişteki askı rayına.
 - Kişisel dokunuşlar: Kızkalesi posteri, teknik çizim posteri, "33 MRS 33" plaka, limon ağacı, sprint tahtası, "Gel gari, çay demlendi!" tabelası.
 

@@ -300,26 +300,34 @@ export function desk({ setup, owner = '', accent = '#1e88e5' } = {}) {
     g.add(cyl(0.006, 0.006, 0.16, mat(0x999999, 0.3, 0.8), 0.08, Y + 0.12, -0.2));
   } else if (setup === 'cay') {
     const tray = mat(0xb71c1c, 0.35, 0.3);
-    g.add(box(0.42, 0.012, 0.28, tray, -0.18, Y + 0.006, 0.02));
+    // ortak yazıcı + evrak kutusu (sol uç)
+    const pr = mat(0x2a2d33, 0.5, 0.2);
+    g.add(box(0.32, 0.17, 0.3, pr, -0.4, Y + 0.085, -0.1));
+    g.add(box(0.24, 0.015, 0.12, mat(0x15171b), -0.4, Y + 0.17, -0.02));
+    g.add(box(0.21, 0.01, 0.15, mat(0xffffff, 0.9), -0.4, Y + 0.18, -0.12)); // kâğıt
+    g.add(box(0.26, 0.08, 0.2, mat(0x00a3b4, 0.7), -0.4, Y + 0.04, 0.18)); // evrak kutusu
+    g.add(box(0.22, 0.03, 0.17, mat(0xf5f5f0, 0.9), -0.4, Y + 0.095, 0.18));
+    // çay köşesi (sağ uç)
+    g.add(box(0.42, 0.012, 0.28, tray, 0.02, Y + 0.006, 0.02));
     const steel = mat(0xcfd4d8, 0.25, 0.9);
-    g.add(cyl(0.09, 0.1, 0.17, steel, 0.3, Y + 0.085, -0.08));
-    g.add(cyl(0.06, 0.07, 0.11, steel, 0.3, Y + 0.225, -0.08));
-    g.add(sphere(0.02, steel, 0.3, Y + 0.29, -0.08));
-    const sp = cyl(0.012, 0.02, 0.1, steel, 0.39, Y + 0.12, -0.08); sp.rotation.z = -0.8; g.add(sp);
-    g.add(cyl(0.1, 0.1, 0.012, mat(0x222222), 0.3, Y + 0.006, -0.08)); // ocak
+    g.add(cyl(0.09, 0.1, 0.17, steel, 0.42, Y + 0.085, -0.1));
+    g.add(cyl(0.06, 0.07, 0.11, steel, 0.42, Y + 0.225, -0.1));
+    g.add(sphere(0.02, steel, 0.42, Y + 0.29, -0.1));
+    const sp = cyl(0.012, 0.02, 0.1, steel, 0.51, Y + 0.12, -0.1); sp.rotation.z = -0.8; g.add(sp);
+    g.add(cyl(0.1, 0.1, 0.012, mat(0x222222), 0.42, Y + 0.006, -0.1)); // ocak
     const tea = new THREE.MeshPhysicalMaterial({ color: 0xa8321a, roughness: 0.1, transmission: 0.3, transparent: true, opacity: 0.85 });
     const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: 0.05, transparent: true, opacity: 0.35 });
-    [[-0.3, -0.04], [-0.18, -0.04], [-0.06, -0.04], [-0.24, 0.08], [-0.12, 0.08]].forEach(([x, z]) => {
+    [[-0.1, -0.04], [0.02, -0.04], [0.14, -0.04], [-0.04, 0.08], [0.08, 0.08]].forEach(([x, z]) => {
       g.add(cyl(0.035, 0.035, 0.008, mat(0xb71c1c, 0.4), x, Y + 0.016, z));
       g.add(cyl(0.026, 0.019, 0.085, glass, x, Y + 0.063, z));
       g.add(cyl(0.022, 0.017, 0.06, tea, x, Y + 0.05, z));
     });
-    g.add(cyl(0.04, 0.035, 0.05, mat(0xffffff, 0.3), 0.05, Y + 0.025, 0.12));
-    const cz = box(0.2, 0.06, 0.11, mat(0xff8f00), 0.36, Y + 0.03, 0.15);
+    g.add(cyl(0.035, 0.03, 0.05, mat(0xffffff, 0.3), 0.18, Y + 0.025, 0.09));
+    const cz = box(0.2, 0.06, 0.11, mat(0xff8f00), 0.42, Y + 0.03, 0.17);
     g.add(cz);
     const czf = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.11), new THREE.MeshBasicMaterial({ map: cezeryeTex() }));
-    czf.rotation.x = -Math.PI / 2; czf.position.set(0.36, Y + 0.061, 0.15); g.add(czf);
-    g.add(cyl(0.045, 0.045, 0.2, mat(0x555555, 0.3, 0.6), 0.5, Y + 0.1, -0.2)); // termos/french press
+    czf.rotation.x = -Math.PI / 2; czf.position.set(0.42, Y + 0.061, 0.17); g.add(czf);
+    g.add(cyl(0.04, 0.04, 0.2, mat(0x555555, 0.3, 0.6), 0.24, Y + 0.1, -0.22)); // french press
   }
   return g;
 }
